@@ -1,0 +1,64 @@
+
+
+
+
+QUESTION 15 - SUBNETTING AND IP ADDRESSING IN PACKET TRACER
+-----------------------------------------------------------
+
+Example question: divide 192.168.10.0/24 into four equal subnets.
+
+Subnet mask for /26:
+  255.255.255.192
+Block size:
+  256 - 192 = 64
+
+Subnet table:
+  Subnet 1: Network 192.168.10.0/26
+             Usable 192.168.10.1 - 192.168.10.62
+             Broadcast 192.168.10.63
+  Subnet 2: Network 192.168.10.64/26
+             Usable 192.168.10.65 - 192.168.10.126
+             Broadcast 192.168.10.127
+  Subnet 3: Network 192.168.10.128/26
+             Usable 192.168.10.129 - 192.168.10.190
+             Broadcast 192.168.10.191
+  Subnet 4: Network 192.168.10.192/26
+             Usable 192.168.10.193 - 192.168.10.254
+             Broadcast 192.168.10.255
+
+Packet Tracer steps:
+  1. Place a router, switches and PCs for the required LANs.
+  2. Assign the first usable IP of each subnet to the router interface for that LAN.
+  3. Assign different usable host IPs to the PCs.
+  4. Use mask 255.255.255.192 on each PC.
+  5. Enter the correct default gateway for each PC.
+  6. Run ping between PCs in the same subnet.
+  7. For communication between different subnets, configure router interfaces and routing.
+  8. Save as Subnetting_Lab.pkt.
+
+Example for the first subnet:
+  Router LAN IP: 192.168.10.1
+  PC0 IP: 192.168.10.10
+  Mask: 255.255.255.192
+  Gateway: 192.168.10.1
+
+Example for the second subnet:
+  Router LAN IP: 192.168.10.65
+  PC1 IP: 192.168.10.70
+  Mask: 255.255.255.192
+  Gateway: 192.168.10.65
+
+Router commands for these two example LANs (use the interface names available on your router):
+  enable
+  configure terminal
+  interface gigabitEthernet 0/0
+  ip address 192.168.10.1 255.255.255.192
+  no shutdown
+  exit
+  interface gigabitEthernet 0/1
+  ip address 192.168.10.65 255.255.255.192
+  no shutdown
+  end
+  show ip interface brief
+
+Connect one switch to each router LAN interface for this two-subnet example.

@@ -1,0 +1,47 @@
+
+
+
+
+QUESTION 9 - RIP ROUTING IN PACKET TRACER
+-----------------------------------------
+
+Use the same three-router topology and IP addresses from Question 8. For a separate RIP demonstration, remove the OSPF process first or use a fresh copy of the Packet Tracer file.
+
+R1:
+  enable
+  configure terminal
+  router rip
+  version 2
+  no auto-summary
+  network 192.168.1.0
+  network 10.0.0.0
+  end
+
+R2:
+  enable
+  configure terminal
+  router rip
+  version 2
+  no auto-summary
+  network 192.168.2.0
+  network 10.0.0.0
+  end
+
+R3:
+  enable
+  configure terminal
+  router rip
+  version 2
+  no auto-summary
+  network 192.168.3.0
+  network 10.0.0.0
+  end
+
+Verify:
+  show ip route
+  show ip protocols
+
+From PC0:
+  ping 192.168.3.10
+
+RIP routes are marked with R in the routing table. Save as RIP_Lab.pkt.

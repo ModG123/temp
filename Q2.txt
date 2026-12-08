@@ -1,0 +1,128 @@
+
+
+
+
+QUESTION 2 - SMALL WIRED/WIRELESS NETWORK AND COMMANDS
+------------------------------------------------------
+
+A. WIRED NETWORK INPUT IN PACKET TRACER
+
+Place these devices:
+  1 x 2960 Switch
+  2 x PC
+  Copper Straight-Through cables
+
+Connect:
+  PC0 FastEthernet0 -> Switch FastEthernet0/1
+  PC1 FastEthernet0 -> Switch FastEthernet0/2
+
+Enter these settings:
+  PC0: IP 192.168.1.10
+       Subnet mask 255.255.255.0
+       Default gateway 192.168.1.1 (only needed if a router is used)
+  PC1: IP 192.168.1.11
+       Subnet mask 255.255.255.0
+       Default gateway 192.168.1.1 (only needed if a router is used)
+
+Steps:
+  1. Open Packet Tracer and place the devices.
+  2. Select Connections > Copper Straight-Through.
+  3. Make the connections listed above.
+  4. On each PC, open Desktop > IP Configuration and enter its IP information.
+  5. On PC0, open Desktop > Command Prompt and enter:
+       ping 192.168.1.11
+  6. Save as Small_LAN.pkt.
+
+SWITCH PORT ASSIGNMENT (VLAN) - ENTER IN SWITCH CLI
+
+Open the switch > CLI and enter these commands one by one:
+  enable
+  configure terminal
+  vlan 10
+  name STUDENTS
+  exit
+  vlan 20
+  name STAFF
+  exit
+  interface range fastEthernet 0/1-12
+  switchport mode access
+  switchport access vlan 10
+  exit
+  interface range fastEthernet 0/13-24
+  switchport mode access
+  switchport access vlan 20
+  exit
+  end
+  show vlan brief
+
+Connect student PCs to ports Fa0/1-Fa0/12 and staff PCs to Fa0/13-Fa0/24. A Layer-2 switch alone does not route between VLAN 10 and VLAN 20.
+
+B. WIRELESS NETWORK INPUT
+
+Place:
+  1 x Access Point-PT
+  2 x Laptop-PT
+
+Access point settings:
+  SSID: CN-LAB
+  Security: WPA2-PSK (when available)
+  Passphrase: CNlab12345
+
+Laptop IP settings:
+  Laptop0: 192.168.1.20 / 255.255.255.0
+  Laptop1: 192.168.1.21 / 255.255.255.0
+
+Steps:
+  1. Open Access Point Config/GUI and set the SSID and passphrase.
+  2. On both laptops, open Desktop > PC Wireless.
+  3. Select CN-LAB and enter the passphrase.
+  4. Enter the laptop IP addresses from the plan above.
+  5. From Laptop0 command prompt, run:
+       ping 192.168.1.21
+  6. Save as Wireless_LAN.pkt.
+
+T568B STRAIGHT-THROUGH CABLE COLOUR ORDER (BOTH ENDS SAME)
+  Pin 1: white-orange
+  Pin 2: orange
+  Pin 3: white-green
+  Pin 4: blue
+  Pin 5: white-blue
+  Pin 6: green
+  Pin 7: white-brown
+  Pin 8: brown
+
+C. COMMANDS TO ENTER IN WINDOWS CMD
+
+Run these after connecting the PCs and assigning addresses:
+  ipconfig
+  ipconfig /all
+  ping 192.168.1.11
+  pathping 192.168.1.11
+  arp -a
+  netstat -ano
+  nbtstat -n
+  nbtstat -A 192.168.1.11
+  nslookup example.com
+  route print
+  tracert example.com
+  nmap -sn 192.168.1.0/24
+
+Notes:
+  - nmap must already be installed for the nmap command to work.
+  - pathping and nbtstat are Windows commands.
+  - nbtstat works with NetBIOS information when it is available on the network.
+
+D. LINUX TERMINAL EQUIVALENTS
+
+  ip addr
+  ifconfig
+  ping -c 4 192.168.1.11
+  ip neigh
+  ss -tuln
+  netstat -tuln
+  nslookup example.com
+  ip route
+  traceroute example.com
+  nmap -sn 192.168.1.0/24
+
+The ifconfig, netstat and traceroute commands may not be present on every Linux installation. Use the corresponding command shown above where available.

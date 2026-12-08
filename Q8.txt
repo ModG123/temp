@@ -1,0 +1,84 @@
+
+
+
+
+QUESTION 8 - SINGLE-AREA OSPFv2 IN PACKET TRACER
+------------------------------------------------
+
+Create a three-router line topology:
+  PC0 -- Switch0 -- R1 -- R2 -- R3 -- Switch2 -- PC2
+  PC1 is connected to Switch1 and R2.
+
+Use router interfaces shown by your chosen model. The example below assumes GigabitEthernet 0/0, 0/1 and 0/2.
+
+IP plan:
+  R1 LAN: 192.168.1.1/24       R1-R2: 10.0.12.1/30
+  R2 LAN: 192.168.2.1/24       R2-R1: 10.0.12.2/30
+  R2-R3: 10.0.23.1/30
+  R3 LAN: 192.168.3.1/24       R3-R2: 10.0.23.2/30
+  PC0: 192.168.1.10/24 gateway 192.168.1.1
+  PC1: 192.168.2.10/24 gateway 192.168.2.1
+  PC2: 192.168.3.10/24 gateway 192.168.3.1
+
+Enter these commands on R1:
+  enable
+  configure terminal
+  interface gigabitEthernet 0/0
+  ip address 192.168.1.1 255.255.255.0
+  no shutdown
+  exit
+  interface gigabitEthernet 0/1
+  ip address 10.0.12.1 255.255.255.252
+  no shutdown
+  exit
+  router ospf 1
+  network 192.168.1.0 0.0.0.255 area 0
+  network 10.0.12.0 0.0.0.3 area 0
+  end
+
+Enter these commands on R2:
+  enable
+  configure terminal
+  interface gigabitEthernet 0/0
+  ip address 192.168.2.1 255.255.255.0
+  no shutdown
+  exit
+  interface gigabitEthernet 0/1
+  ip address 10.0.12.2 255.255.255.252
+  no shutdown
+  exit
+  interface gigabitEthernet 0/2
+  ip address 10.0.23.1 255.255.255.252
+  no shutdown
+  exit
+  router ospf 1
+  network 192.168.2.0 0.0.0.255 area 0
+  network 10.0.12.0 0.0.0.3 area 0
+  network 10.0.23.0 0.0.0.3 area 0
+  end
+
+Enter these commands on R3:
+  enable
+  configure terminal
+  interface gigabitEthernet 0/0
+  ip address 192.168.3.1 255.255.255.0
+  no shutdown
+  exit
+  interface gigabitEthernet 0/1
+  ip address 10.0.23.2 255.255.255.252
+  no shutdown
+  exit
+  router ospf 1
+  network 192.168.3.0 0.0.0.255 area 0
+  network 10.0.23.0 0.0.0.3 area 0
+  end
+
+Verify on each router:
+  show ip interface brief
+  show ip ospf neighbor
+  show ip route
+
+From PC0 command prompt:
+  ping 192.168.3.10
+
+Save the file as OSPF_Lab.pkt. If your router model uses different interface names, replace the interface names with those shown in Packet Tracer.

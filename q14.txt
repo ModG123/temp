@@ -1,0 +1,65 @@
+
+
+
+
+QUESTION 14 - WIRESHARK PACKET FORMAT ANALYSIS
+----------------------------------------------
+
+Aim: inspect Ethernet, IP, TCP and UDP headers from packets captured on a wired or wireless network.
+
+Steps:
+  1. Open Wireshark.
+  2. Select the active Ethernet or Wi-Fi interface.
+  3. Start capture.
+  4. Generate traffic using ping, TCP Say Hello, TCP file transfer or UDP file transfer.
+  5. Stop capture and save as CN_Packet_Analysis.pcapng.
+  6. Enter one display filter at a time:
+       eth
+       ip
+       tcp
+       udp
+       arp
+       icmp
+       dns
+  7. Select a packet and expand the matching protocol in the Packet Details pane.
+
+Fields to write in your practical record:
+
+Ethernet II:
+  Destination MAC address
+  Source MAC address
+  Type field
+
+IPv4:
+  Version
+  Header length
+  Total length
+  TTL
+  Protocol number
+  Source IP address
+  Destination IP address
+
+TCP:
+  Source port
+  Destination port
+  Sequence number
+  Acknowledgement number
+  Flags (SYN, ACK, FIN, RST)
+  Window size
+
+UDP:
+  Source port
+  Destination port
+  Length
+  Checksum
+
+Useful filters for the programs in this package:
+  tcp.port == 5000
+  tcp.port == 5001
+  tcp.port == 5002
+  tcp.port == 5004
+  tcp.port == 5005
+  tcp.port == 5006
+  tcp.port == 5007
+  udp.port == 5003
+  udp.port == 5008
